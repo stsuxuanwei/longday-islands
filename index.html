@@ -5,7 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230e4146'/%3E%3Cpath d='M6 18a10 10 0 0 1 20 0' fill='%23ffda77'/%3E%3Cpath d='M4 21q6-3 12 0t12 0' stroke='%236addba' stroke-width='3' fill='none'/%3E%3C/svg%3E"/>
 <style>
 *{box-sizing:border-box}body,html,canvas,#intro{width:100%;height:100%;border:0;margin:0;overflow:hidden;background:#09232e;color:#fff1ca;font:16px/1.6 "Microsoft Yahei",sans-serif}
-canvas{outline:none;display:block;touch-action:none}#intro{position:fixed;inset:0;display:grid;place-items:center;background:#0c2936 url(index.png) center/contain no-repeat;transition:opacity .28s}#intro.done{opacity:0;pointer-events:none}
+canvas{outline:none;display:block;touch-action:none}#intro{position:fixed;inset:0;display:grid;place-items:center;background:#0c2936 url(index.png) center/contain no-repeat;transition:opacity .16s}#intro.done{opacity:0;pointer-events:none}
 #meter{width:min(40vw,52vh);position:relative;margin-top:min(24vw,42vh);text-align:center}#meter div{border-radius:10px;height:5px;background:#ffffff24;overflow:hidden}
 #fill{display:block;height:100%;width:0%;background:#ffdc85;transition:width .3s;border-radius:8px}.pulse #fill{animation:wave 1.55s ease-in-out infinite alternate;background:linear-gradient(90deg,#6cd9b1,#ffe199,#6cd9b1);background-size:200%}
 @keyframes wave{to{background-position:100% 0;opacity:.6}}#note{display:block;font-size:clamp(11px,1.17vw,18px);padding-top:.8em;letter-spacing:.07em}
@@ -19,9 +19,9 @@ dialog::backdrop{background:#061b258f;backdrop-filter:blur(4px)}h2{margin:0 0 20
 <p>第一站，去飞行船旁找戴草帽的阿渡。进度保存在当前浏览器，换设备时不会自动同步。</p>
 <form method="dialog"><button>返回</button></form></dialog>
 <dialog id="retry"><h2 id="message">旅程暂时中断</h2><p id="notice"></p><button onclick="location.reload()">重新进入</button></dialog>
-<script src="index.js"></script>
+<script src="index.js?v=bd78fdd57616"></script>
 <script>
-const meta={"size": 122697900, "parts": [["island-00-b6d7c9ef64f4.bin", 0, 8388608], ["island-01-80d8e669ac6a.bin", 8388608, 8388608], ["island-02-3f82406b6799.bin", 16777216, 8388608], ["island-03-6ab34f7073b8.bin", 25165824, 8388608], ["island-04-e902b7252621.bin", 33554432, 8388608], ["island-05-98d7dd7ad0a7.bin", 41943040, 8388608], ["island-06-08d4e5e5ea4e.bin", 50331648, 8388608], ["island-07-55c5429ec0f2.bin", 58720256, 8388608], ["island-08-ea95daec8f83.bin", 67108864, 8388608], ["island-09-d610da6725b9.bin", 75497472, 8388608], ["island-10-10aec4b96d1f.bin", 83886080, 8388608], ["island-11-3f8ca5fcfc18.bin", 92274688, 8388608], ["island-12-f23b2eb93a7a.bin", 100663296, 8388608], ["island-13-47ddcde76091.bin", 109051904, 8388608], ["island-14-774fc4c5f87f.bin", 117440512, 5257388]]},cfg={"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4},el=id=>document.getElementById(id);
+const meta={"size": 122697900, "parts": [["island-00-b6d7c9ef64f4.bin", 0, 8388608], ["island-01-80d8e669ac6a.bin", 8388608, 8388608], ["island-02-3f82406b6799.bin", 16777216, 8388608], ["island-03-6ab34f7073b8.bin", 25165824, 8388608], ["island-04-e902b7252621.bin", 33554432, 8388608], ["island-05-98d7dd7ad0a7.bin", 41943040, 8388608], ["island-06-08d4e5e5ea4e.bin", 50331648, 8388608], ["island-07-55c5429ec0f2.bin", 58720256, 8388608], ["island-08-ea95daec8f83.bin", 67108864, 8388608], ["island-09-d610da6725b9.bin", 75497472, 8388608], ["island-10-10aec4b96d1f.bin", 83886080, 8388608], ["island-11-3f8ca5fcfc18.bin", 92274688, 8388608], ["island-12-f23b2eb93a7a.bin", 100663296, 8388608], ["island-13-47ddcde76091.bin", 109051904, 8388608], ["island-14-774fc4c5f87f.bin", 117440512, 5257388]], "core": "core-f258476fbe37.bin"},cfg={"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4},el=id=>document.getElementById(id);
 const canvas=el('canvas'),intro=el('intro'),guide=el('guide'),fill=el('fill'),note=el('note');
 function fail(err,title){el('message').textContent=title||'旅程暂时中断';el('notice').textContent=String(err);if(!el('retry').open)el('retry').showModal()}
 window.longdayHelp=()=>{if(!guide.open)guide.showModal()};
@@ -39,6 +39,39 @@ function welcome(){
  if(ready)return;ready=true;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{intro.classList.add('done');canvas.focus()}));
 }
+// Only content-addressed game files are cached. Storage is optional.
+const assets=[...meta.parts.map(part=>part[0]),meta.core];
+const cacheReady=(async()=>{
+ try {
+   const c=await caches.open('longday-islands-assets-1');
+   const keep=new Set(assets.map(f=>new URL(f,document.baseURI).href));
+   for(const req of await c.keys())if(!keep.has(req.url))await c.delete(req);
+   return c;
+ } catch {return null}
+})();
+let reused=0;
+async function unpack(file,len){
+ const cache=await cacheReady;
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const saved=cache && await cache.match(file).catch(()=>null);
+   const res=saved||await fetch(file,{signal:AbortSignal.timeout(140000)});
+   if(!res.ok)throw Error(res.status);
+   const bytes=await res.arrayBuffer();
+   const stream=new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'));
+   const data=await new Response(stream).arrayBuffer();
+   if(data.byteLength!==len)throw Error('incomplete');
+   if(saved)reused++;
+   else if(cache)await cache.put(file,new Response(bytes)).catch(()=>{});
+   return data;
+  }catch(e){
+   if(cache)await cache.delete(file).catch(()=>{});
+   if(attempt===2)throw Error('资源未能完整下载，请检查网络后重试。');
+   await wait(750*(attempt+1))
+  }
+ }
+}
+window.longdayWasm=async()=>new Response(await unpack(meta.core,cfg.fileSizes['index.wasm']),{headers:{'Content-Type':'application/wasm'}});
 async function boot(){
  if(!window.Engine)throw Error('游戏引擎没有下载完成，请检查网络。');
  if(Engine.getMissingFeatures({threads:false}).length || !window.DecompressionStream)throw Error('请使用支持 WebGL 2 的新版桌面浏览器，开启硬件加速。');
@@ -49,22 +82,14 @@ async function boot(){
  async function worker(){
   while(next<meta.parts.length){
    const [file,start,len]=meta.parts[next++];
-   for(let attempt=0;attempt<3;attempt++){
-    try{
-     const response=await fetch(file,{signal:AbortSignal.timeout(95000)});
-     if(!response.ok)throw Error(response.status);
-     const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
-     const data=new Uint8Array(await new Response(stream).arrayBuffer());
-     if(data.length!==len)throw Error('incomplete');
-     pack.set(data,start);loaded+=len;
-     fill.style.width=(100*loaded/meta.size)+'%';
-     note.textContent='正在装载岛屿　'+Math.floor(loaded*100/meta.size)+'%';
-     break;
-    }catch(e){if(attempt===2)throw Error('资源未能完整下载，请检查网络后重试。');await wait(750*(attempt+1))}
-   }
+   pack.set(new Uint8Array(await unpack(file,len)),start);
+   loaded+=len;
+   fill.style.width=(100*loaded/meta.size)+'%';
+   note.textContent=loaded===meta.size?'正在准备游戏引擎':'正在装载岛屿　'+Math.floor(loaded*100/meta.size)+'%';
   }
  }
  await Promise.all([engine.init('index'),worker(),worker(),worker(),worker()]);
+ console.log('Longday cached assets',reused,'/',assets.length);
  opening('正在唤醒岛屿');
  engine.copyToFS('index.pck',pack);
  await wait(60);
